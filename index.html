@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Thumbnail Kitchen · Challenges</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f2f2f2;
+    --white: #ffffff;
+    --black: #0a0a0a;
+    --red: #e8251a;
+    --gray: #8a8a8a;
+    --gray-light: #e0e0e0;
+    --border: #e4e4e4;
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO */
+  .hero {
+    background: var(--black);
+    padding: 44px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-slash {
+    position: absolute;
+    top: -30px; right: -20px;
+    width: 180px; height: 180px;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  .logo-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .logo-knife {
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+  }
+
+  .logo-wordmark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.03em;
+    color: white;
+    line-height: 1;
+  }
+
+  .logo-wordmark .slash { color: var(--red); }
+
+  .hero-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 12vw, 58px);
+    line-height: 0.93;
+    letter-spacing: 0.01em;
+    color: white;
+    margin-bottom: 18px;
+  }
+
+  .hero-heading .accent { color: var(--red); }
+
+  .hero-desc {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  .hero-desc strong {
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+  }
+
+  /* ── SECTIONS */
+  .content { padding: 24px 0 40px; }
+
+  .challenge-block {
+    margin-bottom: 32px;
+    animation: fadeUp 0.45s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px 12px;
+  }
+
+  .wc-tag {
+    background: var(--black);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding: 3px 9px 2px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  .ch-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--black);
+    flex: 1;
+    line-height: 1.2;
+  }
+
+  .ch-count {
+    font-size: 11px;
+    color: var(--gray);
+    flex-shrink: 0;
+  }
+
+  /* Horizontal scroll */
+  .cards-scroll {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cards-scroll::-webkit-scrollbar { display: none; }
+
+  /* Cards */
+  .design-card {
+    flex-shrink: 0;
+    width: calc(46vw - 16px);
+    max-width: 195px;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    scroll-snap-align: start;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .design-card:active {
+    transform: scale(0.96);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+
+  /* 1st place card wider */
+  .design-card.is-first {
+    width: calc(56vw - 16px);
+    max-width: 230px;
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    background: var(--bg);
+  }
+
+  .card-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #ebebeb, #ddd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+
+  .rank-dot {
+    position: absolute;
+    top: 7px; left: 7px;
+    min-width: 24px; height: 24px;
+    border-radius: 12px;
+    padding: 0 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  .rank-dot.r1 { background: #ffd700; color: #4a3200; }
+  .rank-dot.r2 { background: rgba(210,210,210,0.95); color: #333; }
+  .rank-dot.r3 { background: rgba(188,110,40,0.9); color: white; }
+  .rank-dot.r4, .rank-dot.r5 { background: rgba(0,0,0,0.55); color: white; font-size: 10px; }
+
+  .card-foot {
+    padding: 9px 11px 11px;
+  }
+
+  .card-dname {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--black);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-handle {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── REYTING */
+  .reyting-wrap {
+    margin: 8px 16px 0;
+  }
+
+  .reyting-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    animation: fadeUp 0.45s ease 0.25s both;
+  }
+
+  .reyting-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .reyting-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 19px;
+    letter-spacing: 0.04em;
+  }
+
+  .cs-badge {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 3px 11px;
+  }
+
+  .reyting-inner {
+    padding: 30px 18px 28px;
+    text-align: center;
+  }
+
+  .reyting-emo {
+    font-size: 36px;
+    margin-bottom: 10px;
+    filter: grayscale(1);
+    opacity: 0.3;
+  }
+
+  .reyting-soon-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #bbb;
+    margin-bottom: 4px;
+  }
+
+  .reyting-soon-sub {
+    font-size: 13px;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  /* ── LOADING */
+  .loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    gap: 12px;
+  }
+
+  .spinner {
+    width: 28px; height: 28px;
+    border: 2px solid var(--border);
+    border-top-color: var(--black);
+    border-radius: 50%;
+    animation: spin 0.65s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading p { font-size: 13px; color: var(--gray); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <!-- Big slash bg -->
+  <svg class="hero-bg-slash" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 160 L160 20" stroke="white" stroke-width="40" stroke-linecap="round"/>
+  </svg>
+
+  <!-- Logo -->
+  <div class="logo-lockup">
+    <svg class="logo-knife" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="38" height="38" rx="9" fill="#1a1a1a"/>
+      <!-- knife blade -->
+      <path d="M24 10 L14 22 L16 24 L26 12 Z" fill="white"/>
+      <!-- red accent slash -->
+      <path d="M22 20 L26 24" stroke="#e8251a" stroke-width="3" stroke-linecap="round"/>
+      <!-- handle -->
+      <rect x="11" y="22" width="7" height="3" rx="1.5" fill="rgba(255,255,255,0.5)" transform="rotate(-45 14.5 23.5)"/>
+    </svg>
+    <div class="logo-wordmark">THUMBNAIL<span class="slash">/</span>KITCHEN</div>
+  </div>
+
+  <h1 class="hero-heading">
+    HAFTALIK<br><span class="accent">CHELLENJLAR</span>
+  </h1>
+  <p class="hero-desc">
+    <strong>Yarating, ulashing, raqobatlashing.</strong><br>
+    Va yanada kuchli dizaynerga aylaning ⚡️
+  </p>
+</div>
+
+<div id="main">
+  <div class="loading">
+    <div class="spinner"></div>
+    <p>Yuklanmoqda...</p>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+const params = new URLSearchParams(window.location.search);
+const BOT_API = params.get('api') || 'https://your-api-url.com';
+
+function getDemoData() {
+  return {
+    challenges: [
+      {
+        week_number: 40,
+        title_uz: "I Tried Flipping Cars With No Experience",
+        submissions_count: 47,
+        winners: [
+          { place:1, full_name:"Zekzy",       username:"zekzy",       thumbnail_url:"" },
+          { place:2, full_name:"Rui Oliveira", username:"rui_oliveira",thumbnail_url:"" },
+          { place:3, full_name:"MOHJOKER",     username:"mohjoker",    thumbnail_url:"" },
+          { place:4, full_name:"Kaler",        username:"kaler",       thumbnail_url:"" },
+          { place:5, full_name:"Farin",        username:"farin",       thumbnail_url:"" },
+        ]
+      },
+      {
+        week_number: 39,
+        title_uz: "I Cooked Food From Every Country",
+        submissions_count: 53,
+        winners: [
+          { place:1, full_name:"WAD",          username:"wad_design",  thumbnail_url:"" },
+          { place:2, full_name:"Tunda Vitaliy",username:"tunda",       thumbnail_url:"" },
+          { place:3, full_name:"Boos1337",     username:"boos1337",    thumbnail_url:"" },
+          { place:4, full_name:"PixelKing",    username:"pixelking",   thumbnail_url:"" },
+          { place:5, full_name:"DesignPro",    username:"designpro",   thumbnail_url:"" },
+        ]
+      },
+      {
+        week_number: 38,
+        title_uz: "I Lived Like a Billionaire for 24 Hours",
+        submissions_count: 39,
+        winners: [
+          { place:1, full_name:"Artm_design",  username:"artm",        thumbnail_url:"" },
+          { place:2, full_name:"NovaDsgn",     username:"novadsgn",    thumbnail_url:"" },
+          { place:3, full_name:"CreativeMax",  username:"cremax",      thumbnail_url:"" },
+          { place:4, full_name:"Flasher",      username:"flasher",     thumbnail_url:"" },
+          { place:5, full_name:"Uktam_uz",     username:"uktam_uz",    thumbnail_url:"" },
+        ]
+      }
+    ]
+  };
+}
+
+const RANK_EMOJI = {1:'🥇', 2:'🥈', 3:'🥉', 4:'4', 5:'5'};
+const RANK_CLASS = {1:'r1', 2:'r2', 3:'r3', 4:'r4', 5:'r5'};
+
+function renderCard(w) {
+  const name = w.full_name || w.username || 'Dizayner';
+  const handle = w.username ? `@${w.username}` : '';
+  const isFirst = w.place === 1;
+
+  const imgHtml = w.thumbnail_url
+    ? `<img class="card-img" src="${w.thumbnail_url}" loading="lazy" alt="${name}" onerror="this.outerHTML='<div class=\\'card-placeholder\\'>🎨</div>'">`
+    : `<div class="card-placeholder">🎨</div>`;
+
+  return `
+    <div class="design-card${isFirst ? ' is-first' : ''}">
+      ${imgHtml}
+      <div class="rank-dot ${RANK_CLASS[w.place]}">${RANK_EMOJI[w.place]}</div>
+      <div class="card-foot">
+        <div class="card-dname">${name}</div>
+        ${handle ? `<div class="card-handle">${handle}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderBlock(ch, idx) {
+  const winners = ch.winners || [];
+  const cards = winners.length
+    ? winners.map(renderCard).join('')
+    : `<div style="padding:16px;font-size:13px;color:var(--gray)">Hali e'lon qilinmagan</div>`;
+
+  return `
+    <div class="challenge-block" style="animation-delay:${idx*0.07}s">
+      <div class="section-head">
+        <div class="wc-tag">WC${ch.week_number}</div>
+        <div class="ch-title">${ch.title_uz}</div>
+        <div class="ch-count">${ch.submissions_count || 0} ish</div>
+      </div>
+      <div class="cards-scroll">${cards}</div>
+    </div>`;
+}
+
+function render(data) {
+  const chs = data.challenges || [];
+  const blocks = chs.length
+    ? chs.map((ch, i) => renderBlock(ch, i)).join('')
+    : `<div style="padding:40px;text-align:center;color:var(--gray);font-size:13px">Hali chellenj yo'q</div>`;
+
+  document.getElementById('main').innerHTML = `
+    <div class="content">
+      ${blocks}
+      <div class="reyting-wrap">
+        <div class="reyting-card">
+          <div class="reyting-top">
+            <div class="reyting-label">REYTING JADVALI</div>
+            <div class="cs-badge">Tez kunda</div>
+          </div>
+          <div class="reyting-inner">
+            <div class="reyting-emo">🏆</div>
+            <div class="reyting-soon-title">Hali tayyor emas</div>
+            <div class="reyting-soon-sub">Liga formati yaqin orada ishga tushadi</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+async function loadData() {
+  try {
+    if (BOT_API.includes('your-api-url')) throw new Error('demo');
+    const res = await fetch(`${BOT_API}/api/challenges`);
+    if (!res.ok) throw new Error(res.status);
+    render(await res.json());
+  } catch { render(getDemoData()); }
+}
+
+loadData();
+</script>
+</body>
+</html>
